@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ジェノグラム作成アプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 ジェノグラム作成</h1>
+        
+        <!-- ツールバー -->
+        <div class="toolbar">
+            <button onclick="addPerson('male')">♂ 男性追加</button>
+            <button onclick="addPerson('female')">♀ 女性追加</button>
+            <button onclick="setMode('connect')">🔗 関係線を引く</button>
+            <button onclick="setMode('select')">👆 選択モード</button>
+            <button onclick="clearCanvas()">🗑️ クリア</button>
+            <button onclick="saveAsImage()">💾 画像保存</button>
+        </div>
+        
+        <!-- 関係線の種類 -->
+        <div class="relation-types">
+            <label><input type="radio" name="relation" value="marriage" checked> 婚姻</label>
+            <label><input type="radio" name="relation" value="divorce"> 離婚</label>
+            <label><input type="radio" name="relation" value="child"> 親子</label>
+        </div>
+        
+        <!-- キャンバス -->
+        <div class="canvas-container">
+            <svg id="canvas" width="800" height="600"></svg>
+        </div>
+        
+        <!-- 人物編集パネル -->
+        <div id="editPanel" class="edit-panel hidden">
+            <h3>人物情報</h3>
+            <input type="text" id="personName" placeholder="名前">
+            <input type="number" id="personAge" placeholder="年齢">
+            <select id="personStatus">
+                <option value="alive">存命</option>
+                <option value="deceased">死亡</option>
+            </select>
+            <textarea id="personNote" placeholder="メモ"></textarea>
+            <button onclick="updatePerson()">更新</button>
+            <button onclick="deletePerson()">削除</button>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
